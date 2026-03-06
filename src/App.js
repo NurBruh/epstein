@@ -2,8 +2,33 @@ import React, { useState, useEffect } from "react";
 import Web3 from "web3";
 import "./App.css";
 
+const ABI = [
+  {
+    inputs: [{ internalType: "uint256", name: "candidateId", type: "uint256" }],
+    name: "voteForCandidate",
+    outputs: [],
+    stateMutability: "nonpayable",
+    type: "function",
+  },
+  {
+    inputs: [{ internalType: "uint256", name: "candidateId", type: "uint256" }],
+    name: "totalVotesFor",
+    outputs: [{ internalType: "uint256", name: "", type: "uint256" }],
+    stateMutability: "view",
+    type: "function",
+  },
+  {
+    inputs: [{ internalType: "uint256", name: "", type: "uint256" }],
+    name: "votes",
+    outputs: [{ internalType: "uint256", name: "", type: "uint256" }],
+    stateMutability: "view",
+    type: "function",
+  },
+];
+
+const CONTRACT_ADDRESS = "0x6Aa044cb8d38f789Adf8bF4c4c323F57D518d0D1";
+
 function App() {
-  const [web3, setWeb3] = useState(null);
   const [account, setAccount] = useState(null);
   const [contract, setContract] = useState(null);
 
@@ -23,36 +48,9 @@ function App() {
     return init;
   });
 
-  const ABI = [
-    {
-      inputs: [{ internalType: "uint256", name: "candidateId", type: "uint256" }],
-      name: "voteForCandidate",
-      outputs: [],
-      stateMutability: "nonpayable",
-      type: "function",
-    },
-    {
-      inputs: [{ internalType: "uint256", name: "candidateId", type: "uint256" }],
-      name: "totalVotesFor",
-      outputs: [{ internalType: "uint256", name: "", type: "uint256" }],
-      stateMutability: "view",
-      type: "function",
-    },
-    {
-      inputs: [{ internalType: "uint256", name: "", type: "uint256" }],
-      name: "votes",
-      outputs: [{ internalType: "uint256", name: "", type: "uint256" }],
-      stateMutability: "view",
-      type: "function",
-    },
-  ];
-
-  const CONTRACT_ADDRESS = "0x6Aa044cb8d38f789Adf8bF4c4c323F57D518d0D1";
-
   useEffect(() => {
     if (window.ethereum) {
       const web3Instance = new Web3(window.ethereum);
-      setWeb3(web3Instance);
 
       const contractInstance = new web3Instance.eth.Contract(ABI, CONTRACT_ADDRESS);
       setContract(contractInstance);
